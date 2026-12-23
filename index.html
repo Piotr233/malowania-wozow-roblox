@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a20">
+  <title>Malowania wozów — Roblox</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101216;--panel:#191c22;--line:#2b3039;--muted:#a9afba;--red:#f04438;--text:#f7f7f8}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#49201e 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{max-width:980px;margin:auto;padding:56px 22px 72px}.tag{display:inline-flex;align-items:center;gap:8px;color:#ffb4ad;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+    h1{font-size:clamp(34px,7vw,58px);line-height:1.04;letter-spacing:-.04em;margin:18px 0 12px}.intro{max-width:620px;color:var(--muted);margin:0 0 30px}
+    .tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.search{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:#f04438}.count{color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:linear-gradient(145deg,#1d2027,#17191f);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:145px;display:flex;flex-direction:column;justify-content:space-between}.card h2{font-size:18px;margin:0 0 5px}.kind{font-size:13px;color:var(--muted)}.bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}.id{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:#d9dde5;overflow-wrap:anywhere}.copy{border:0;border-radius:9px;background:var(--red);color:white;padding:9px 13px;font-weight:700;font-size:14px;cursor:pointer}.copy:hover{background:#ff5b50}.empty{grid-column:1/-1;border:1px dashed #3b414c;border-radius:16px;padding:26px;color:var(--muted);text-align:center}.hint{margin-top:22px;color:#818894;font-size:13px}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#f7f7f8;color:#15171b;border-radius:10px;padding:10px 16px;font-weight:700;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="tag"><span class="dot"></span> Roblox · straż pożarna</div>
+    <h1>Malowania wozów</h1>
+    <p class="intro">Znajdź malowanie do swojego wozu i skopiuj jego ID jednym kliknięciem.</p>
+    <div class="tools"><input class="search" id="search" type="search" placeholder="Szukaj malowania lub wozu…" aria-label="Szukaj malowania lub wozu"><span class="count" id="count"></span></div>
+    <section class="grid" id="list" aria-live="polite"></section>
+    <p class="hint">Wyszukaj nazwę, a potem kliknij „Kopiuj ID”.</p>
+  </main>
+  <div class="toast" id="toast" role="status">Skopiowano ID</div>
+  <script>
+    // Nazwy i ID z listy przesłanej przez autora strony.
+    const liveries = [
+      ['OSP Poziomkowo','123794225922063','OSP'],['OSP Limonkowo','97011899737502','OSP'],['OSP Gruszkowice','130296641132827','OSP'],['OSP Wiślanice','82622857357696','OSP'],
+      ['OSP Limonkowo — biały napis','121682887556778','OSP'],['OSP Gruszkowice — biały napis','95377907702772','OSP'],['OSP Gruszkowice — czerwony napis','130296641132827','OSP'],['OSP Wiślanice — biały napis','108005632169587','OSP'],
+      ...[['302[K]25','98230270655294'],['302[K]26','135565081372253'],['302[K]51','71366791091393'],['302[K]81','86551873975332'],['302[K]90','74287642639050'],['302[K]91','133071227276244'],['302[K]43','90692625298277'],['302[K]64','120802504324213'],['302[K]60','123335193039247'],['302[K]61','110623598704739'],['302[K]N1','100069087331496'],['302[K]N2','91664220783778'],['302[K]P1','126052376062789'],['302[K]P2','75248021981132'],['339[K]75','140010695760585'],['339[K]32','82830996840363'],['339[K]34','87334622667505'],['339[K]78','81707434104899'],['339[K]12','125645489434802'],['339[K]66','87999526069157']].map(([n,id])=>[n,id,'Wóz']),
+      ...[['Korytarz życia — zielony','124055382970194'],['Logo WISS','111773879014660'],['Szcześniak','3859170407'],['Bocar','81866932264347'],['Korytarz życia','119996657332965'],['Czujka czadu','121164497568107'],['Bocar STRAY','122111462951604'],['Napis WISS','101117378703267'],['Szara roleta','104824023001902'],['Jasna roleta','77167443153028'],['Korytarz prześroczysty','108028165180280'],['KSGR jasne','80451514425841'],['KSGR','90778726735829'],['MTI','98292911787171'],['Dofinansowanie','115817739236678'],['Taśma strażacka','105664885047901'],['Zakaz wjazdu','90852689551082'],['Korytarz życia','105524890747049']].map(([n,id])=>[n,id,'Dodatki']),
+      ...[['JRG 1 Jabłkowice — napis','135022789759327'],['JRG 15 Warszawa — logo i roleta','94178172623740'],['551[M]21','86765296093831'],['Logo straży miejskiej','75908622012991'],['441[S]22','70707802909494'],['441[S]26','114110610003570'],['441[S]27','93255616387188'],['441[S]51','109550178003315'],['441[S]92','130864113161281'],['441[S]43','1355682564230240'],['441[S]49','73201913013961'],['441[S]40','113466679069072'],['441[S]39','86418491069191'],['441[S]93','126068957345943'],['440[S]85','798011288070501'],['440[S]91','103230335216111'],['440[S]90','7882735480811'],['Korytarz — dodatkowy','127693818711297'],['Szcześniak — logo','130375731504771'],['Logo PSP','76616379415068'],['Parawan','72764345637266'],['Bocar','77596573531627'],['Czujka','130894846642320'],['Znaczek W','84632698946165'],['Czujka dymu','88849632993769'],['JRG 3 Warszawa — napis','131784511290074'],['Korytarz życia','106512402640897'],['Poradnik bezpieczeństwa','113231074324907'],['Chemikalia','16696321865'],['Korytarz życia','111055489632011'],['Czujka czadu','121436634679738'],['ZOSP RP','99379526520064'],['Logo PSP','3364361722'],['Napis Szcześniaka','130552937567923'],['Bocar','14635110080'],['Korytarz życia','14562911389']].map(([n,id])=>[n,id,'Dodatki']),
+      ...[['567[M]21','110329199113652'],['567[M]22','90568849576358'],['567[M]25','131546217833213'],['567[M]51','115306993269054'],['567[M]43','99705668472674'],['567[M]90','133906487887344'],['567[M]91','119557485621399'],['567[M]56','139991940963101'],['OSP G','134056170187861'],['KSGR — białe','75799729646887'],['PSP','130901663102874'],['Odblaski','139570420600793'],['Rejestracja','138867610087486'],['Rejestracja na policję','85982875356745'],['OSP Białe','133609122716837'],['Paski ratownicze','94587262224482'],['Ożarów','71915958145893'],['Ożarów','76538312556704'],['Poradnik','126688282434'],['WISS — biały','100278916056935'],['Dofinansowanie MSWiA','117865913579683'],['998','129747481525328'],['112','115600631611164'],['WISS','89077603517785'],['Scania z orłem','77528785175473'],['Zakaz parkowania','121063503913788'],['Biały napis STRAŻ','126102235871665'],['Czujka','112641275737332'],['Korytarz — dodatkowy','75294783479960']].map(([n,id])=>[n,id,'Dodatki']),
+      ...[['D0 VRRR','122009852072710'],['GD 997VG','87781388350907'],['GD 8G118','87781388350907'],['GD 998AH','84276252268666'],['GD 998RC','106449712196504'],['GD 11893','89733760173251']].map(([n,id])=>[n,id,'Rejestracje']),
+      ...[['Iveco','106449712196504'],['Iveco Magirus','77005127146167'],['Wawrzaszek — białe','113126884337338'],['Szcześniak — białe','82377707081562'],['Bocar — stare, nad grill','92048011780706'],['Magirus — poziome','132954302830608'],['Profis','132585599313770'],['Stolarczyk','98312482912035'],['Szcześniak','86939411515764'],['Wawrzaszek — poziome z tekstem','72430664026640'],['MotoTruck','95114125025082'],['Napis STRAŻ','75510534099906'],['Napis Państwowa Straż Pożarna','85468967225410'],['Państwowa Straż Pożarna','94676764691746'],['Korytarz życia 1','85468967225410'],['Czujka','121436634679738'],['Telefon 998','93052517511318'],['Nieupoważnionym wstęp wzbroniony','93052517511318']].map(([n,id])=>[n,id,'Marki i napisy']),
+      ...[['Nalepka Szcześniak','72698128350856'],['Czujka','126688282434222'],['WISS — niebieski','97550915200720'],['Korytarz życia — podstawowy','14562911389'],['Korytarz','111055489632011'],['MT','71108419085427'],['Korytarz życia','72881405370048'],['Bocar','109191046209853'],['Roleta','91488449112445'],['Korytarz życia — żółty','106256678993648'],['Czujka v2','74670577670641'],['Kolejny korytarz','14562911389'],['Magirus','89941856662219'],['WISS — malowanie 1','111038626322117'],['WISS — malowanie 2','136994020558976'],['Szcześniak — malowanie 1','94104513953018'],['Szcześniak — malowanie 2','90531586596019'],['Logo OSP Limonkowo','137764208124754'],['998 / 112','77807626843343'],['MT — biały','117367769706933'],['Szcześniak','138111517336153'],['Malowanie tylnej skrytki','71915958145893'],['MotoTruck — zwykły','75384805754420'],['Pojazd specjalny','82162461298130'],['Roleta','136710332079936'],['Stolarczyk','94675806994639']].map(([n,id])=>[n,id,'Dodatki'])
+      ,
+      ...[['550-55','77988284465289'],['550-82','121228901458934'],['550-90','118711569157558'],['550-92','87637773019243'],['551-21','97096483122377'],['551-22','140287093597961'],['551-25','98840377080700'],['551-26','89456815450756'],['551-43','122798744983122'],['551-51','106109053944089'],['551-59','102717081472478'],['551-71','113212574395053'],['551-72','80040798852760'],['551-82','90604171186704'],['551-84','78413961271686'],['551-91','139405922826071'],['551-P1','88806576271763'],['551-P1 bez [M]','118501079391724'],['552-21','116870495062856'],['552-27','81758236514468'],['552-43','98403443860724'],['552-90','73534824443286'],['557-44','80478218728273'],['557-45','111612111462444'],['557-46','132879672540178'],['559-01','81079512774632'],['559-02','75544085425253'],['559-03','73211874604609'],['559-04','89996433797650'],['559-05','131825412941403'],['559-68','78949038396417'],['559-70','124640917246786'],['559-71','71193894356137']].map(([n,id])=>[n+' — biały',''+id,'Białe']),
+      ...[['550-90','114479837389803'],['551-22','117144786380766'],['551-59','75024391917496'],['552-43','91940497872951'],['559-70','126855750461324']].map(([n,id])=>[n+' — czerwony',id,'Czerwone']),
+      ['Radio mesh part','72140275964775','Radio'],['Tekstura','132929376841447','Tekstura']
+    ].map(([name,id,vehicle])=>({name,id,vehicle}));
+    const list = document.querySelector('#list');
+    const search = document.querySelector('#search');
+    const count = document.querySelector('#count');
+    const toast = document.querySelector('#toast');
+    function render(){
+      const q=search.value.trim().toLocaleLowerCase('pl');
+      const found=liveries.filter(x=>(x.name+' '+x.vehicle+' '+x.id).toLocaleLowerCase('pl').includes(q));
+      count.textContent=`${found.length} ${found.length===1?'malowanie':'malowań'}`;
+      if(!found.length){list.innerHTML='<div class="empty">'+(liveries.length?'Brak wyników. Spróbuj innej nazwy.':'Lista malowań czeka na dodanie ID.')+'</div>';return}
+      list.innerHTML=found.map((x,i)=>`<article class="card"><div><h2>${escapeHtml(x.name)}</h2><div class="kind">${escapeHtml(x.vehicle)}</div></div><div class="bottom"><span class="id">ID: ${escapeHtml(x.id)}</span><button class="copy" data-i="${i}">Kopiuj ID</button></div></article>`).join('');
+      list.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(found[Number(b.dataset.i)].id);toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1500)}catch{toast.textContent='Zaznacz i skopiuj ID';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}}));
+    }
+    function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    search.addEventListener('input',render);render();
+  </script>
+</body>
+</html>
