@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171a20">
-    <title>Malowania wozów F3X Btools ROBLOX</title>
+  <title>Malowania wozów F3X Btools ROBLOX</title>
   <style>
     :root{color-scheme:dark;--bg:#101216;--panel:#191c22;--line:#2b3039;--muted:#a9afba;--red:#f04438;--text:#f7f7f8}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#49201e 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -17,7 +17,7 @@
 <body>
   <main>
     <div class="tag"><span class="dot"></span> Roblox · straż pożarna</div>
-        <h1>Malowania wozów F3X Btools ROBLOX</h1>
+    <h1>Malowania wozów F3X Btools ROBLOX</h1>
     <p class="intro">Znajdź malowanie do swojego wozu i skopiuj jego ID jednym kliknięciem.</p>
     <div class="tools"><input class="search" id="search" type="search" placeholder="Szukaj malowania lub wozu…" aria-label="Szukaj malowania lub wozu"><span class="count" id="count"></span></div>
     <section class="grid" id="list" aria-live="polite"></section>
@@ -27,6 +27,47 @@
   <script>
     // Nazwy i ID z listy przesłanej przez autora strony.
     const liveries = [
+      ["2+1 Szcześniak","93127914987296","Dodatki"],
+      ["Straż — białe pogrubione","135900599636893","Dodatki"],
+      ["Logo PSP","136740024944359","Dodatki"],
+      ["Logo R Rosenbauer","100448805971939","Dodatki"],
+      ["MF 557-01","94172522952543","Dodatki"],
+      ["Reno — stare zwykłe","123465690753055","Dodatki"],
+      ["551M71","94018195748182","Dodatki"],
+      ["559M03","82891559905183","Dodatki"],
+      ["Roleta czarna","136300333868095","Dodatki"],
+      ["557M96","85363516119847","Dodatki"],
+      ["306W62","91484852146301","Dodatki"],
+      ["Reno — stare zwykłe mniejsze","124262184903643","Dodatki"],
+      ["Korytarz życia Bocar Szcześniak","93556750696178","Dodatki"],
+      ["Logo ZOSP RP","121922952683794","Dodatki"],
+      ["559M41","125413657554753","Dodatki"],
+      ["559M40","123300627443292","Dodatki"],
+      ["Logo OSP Wiślanice","80320235012923","Dodatki"],
+      ["5+1 Bocar nowy","120228135656810","Dodatki"],
+      ["Bocar na białym tle — nowy","98527338263412","Dodatki"],
+      ["Bocar nowy","136741968405685","Dodatki"],
+      ["Napis KSRG Wiślanice","113400145844878","Dodatki"],
+      ["Niespodzianka","86969484503048","Dodatki"],
+      ["Obraz do korytarza JRG","117996160343840","Dodatki"],
+      ["306W64","111481539288925","Dodatki"],
+      ["559M99","71038273426605","Dodatki"],
+      ["559M50","124854852395930","Dodatki"],
+      ["Dofinansowanie remont strażnicy — mazowieckie","126649208560888","Dodatki"],
+      ["559M Q022 — quad OSP","129956272136668","Dodatki"],
+      ["Korytarz neonowy","124731047411161","Dodatki"],
+      ["Napis Stasiek","113432542854622","Dodatki"],
+      ["Logo KSRG białe","76076474796466","Dodatki"],
+      ["OLiOC dofinansowanie","84775180606534","Dodatki"],
+      ["WFOŚiGW Warszawa","139242145718250","Dodatki"],
+      ["Szcześniak — biały z małym logo","139279333294098","Dodatki"],
+      ["S Stolarczyk","100412215006587","Dodatki"],
+      ["Stolarczyk z napisem","75031545229245","Dodatki"],
+      ["551M21","106587618189264","Dodatki"],
+      ["Korytarz MT","85571666754425","Dodatki"],
+      ["WISS — malowanie 1","96047991445985","Dodatki"],
+      ["WISS — malowanie 2","83406482104550","Dodatki"],
+      ["MF 559-01","82127884873048","Dodatki"],
       ['OSP Poziomkowo','123794225922063','OSP'],['OSP Limonkowo','97011899737502','OSP'],['OSP Gruszkowice','130296641132827','OSP'],['OSP Wiślanice','82622857357696','OSP'],
       ['OSP Limonkowo — biały napis','121682887556778','OSP'],['OSP Gruszkowice — biały napis','95377907702772','OSP'],['OSP Gruszkowice — czerwony napis','130296641132827','OSP'],['OSP Wiślanice — biały napis','108005632169587','OSP'],
       ...[['302[K]25','98230270655294'],['302[K]26','135565081372253'],['302[K]51','71366791091393'],['302[K]81','86551873975332'],['302[K]90','74287642639050'],['302[K]91','133071227276244'],['302[K]43','90692625298277'],['302[K]64','120802504324213'],['302[K]60','123335193039247'],['302[K]61','110623598704739'],['302[K]N1','100069087331496'],['302[K]N2','91664220783778'],['302[K]P1','126052376062789'],['302[K]P2','75248021981132'],['339[K]75','140010695760585'],['339[K]32','82830996840363'],['339[K]34','87334622667505'],['339[K]78','81707434104899'],['339[K]12','125645489434802'],['339[K]66','87999526069157']].map(([n,id])=>[n,id,'Wóz']),
